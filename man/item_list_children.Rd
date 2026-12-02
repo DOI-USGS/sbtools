@@ -28,8 +28,4 @@ Returns a list of child IDs for a ScienceBase item
 item_list_children(user_id())
 }
 
-\donttest{
-item_list_children(as.sbitem('5060b03ae4b00fc20c4f3c8b'))
-item_list_children(item_get('5060b03ae4b00fc20c4f3c8b'))
-}
 }

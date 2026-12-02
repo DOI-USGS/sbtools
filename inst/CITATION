@@ -9,6 +9,6 @@ bibentry(bibtype = "Article",
 				 year = "2016", 
 				 volume = "8",
 				 Issue = "1",
-				 url = "https://journal.r-project.org/archive/2016-1/winslow-chamberlain-appling-etal.pdf", 
+				 url = "https://doi.org/10.32614/RJ-2016-029", 
 				 textVersion = paste("Winslow, LA, S Chamberlain, AP Appling, and JS Read. 2016. sbtools: A package connecting R to cloud-based data for collaborative online research. The R Journal 8:387-398.")
 )

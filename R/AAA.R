@@ -7,6 +7,15 @@ pkg.env$username = ""
 	set_endpoint()
 }
 
+.onAttach <- function(libname, pkgname) {
+	packageStartupMessage(
+		"sbtools works with the current ScienceBase API, which USGS plans to\n",
+		"deprecate as ScienceBase moves to a new system. sbtools will be retired\n",
+		"when that API is. For the latest on the migration see:\n",
+		"https://www.usgs.gov/sciencebase-instructions-and-documentation/sciencebase-modernization-faqs"
+	)
+}
+
 default_timeout <- function(){
 	return(10) #seconds
 }
@@ -30,10 +39,6 @@ check_session <- function(check_logged_in = FALSE) {
 #' @param ... Additional parameters are passed on to \code{\link[httr]{GET}}
 #' @return Boolean (TRUE) indicating if a connection to ScienceBase can be established 
 #' and if it is responding as expected. FALSE otherwise. 
-#' @examples \donttest{
-#' #TRUE if all is well and SB can be contacted
-#' sb_ping()
-#' }
 sb_ping <- function(...) {
 	
 	tryCatch({
@@ -61,17 +66,6 @@ sb_ping <- function(...) {
 #'
 #'@author Luke Winslow
 #'
-#'@examples \donttest{
-#'set_endpoint('prod')
-#'
-#'# getting item from production SB servers
-#'item_get('5060b03ae4b00fc20c4f3c8b')
-#'
-#'set_endpoint('dev')
-#'# getting item from beta SB servers
-#'item_get('521e4686e4b051c878dc35d0')
-#'
-#'}
 #'
 #'@export
 set_endpoint = function(endpoint=c("production", "development")){

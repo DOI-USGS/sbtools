@@ -23,13 +23,3 @@ means no matches were found.
 \description{
 Queries ScienceBase for items with matching datatype.
 }
-\examples{
-\donttest{
-#query for items with WFS Layer data
-query_sb_datatype('Static Map Image')
-
-#query for US Topo maps
-query_sb_datatype('Map Service')
-}
-
-}

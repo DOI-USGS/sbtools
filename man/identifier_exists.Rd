@@ -21,12 +21,3 @@ It does a quick head request to skip the overhead of item metadta retrieval.
 This will also return \code{FALSE} if the identifier exists but is associated
 with an item that is unavailable due to permission restrictions.
 }
-\examples{
-\donttest{
-# identifier exists
-identifier_exists(sb_id = "57976a0ce4b021cadec97890")
-
-# identifier does not exist
-identifier_exists(sb_id = "aaaaaaakkkkkkkbbbbbb")
-}
-}

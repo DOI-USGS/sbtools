@@ -178,13 +178,6 @@ query_sb = function(query_list, ..., limit=20){
 #' Queries for ScienceBase items that have matching text in the title or 
 #' description
 #' 
-#' @examples \donttest{
-#' #query for a person's name
-#' query_sb_text('Luna Leopold')
-#' 
-#' #query for one of the old river gaging stations
-#' query_sb_text('Lees Ferry')
-#' }
 #' 
 #' @export
 query_sb_text = function(text, ..., limit=20){
@@ -207,15 +200,6 @@ query_sb_text = function(text, ..., limit=20){
 #' (uses the spatial object's bounding box) or long/lat coordinates defining the bounding box limits. 
 #' 
 #' 
-#' @examples \donttest{
-#' #specify the latitude and longitude points to define the bounding box range. 
-#' # This is simply bottom left and top right points
-#' query_sb_spatial(long=c(-104.4, -95.1), lat=c(37.5, 41.0), limit=3)
-#' 
-#' #use a pre-formatted WKT polygon to grab data
-#' query_sb_spatial(bb_wkt="POLYGON((-104.4 41.0,-95.1 41.0,-95.1 37.5,-104.4 37.5,-104.4 41.0))", 
-#' 	                limit=3)
-#' }
 #' @export
 #' 
 query_sb_spatial = function(bbox, long, lat, bb_wkt, ..., limit=20){
@@ -268,12 +252,6 @@ make_wkt = function(bb){
 #' Queries for ScienceBase items with a specific DOI identifier. 
 #' In ScienceBase, these are stored as additional unique identifiers.
 #' 
-#' @examples \donttest{
-#' #Two example DOI-specific queries
-#' query_sb_doi('10.5066/F7M043G7')
-#' 
-#' query_sb_doi('10.5066/F7Z60M35')
-#' }
 #' @export
 query_sb_doi = function(doi, ..., limit=20){
 	
@@ -345,13 +323,6 @@ valid_date_types = c('Acquisition', 'Award', 'Collected', 'dateCreated', 'Receiv
 #' @description 
 #' Queries ScienceBase for items with matching datatype.
 #' 
-#' @examples \donttest{
-#' #query for items with WFS Layer data
-#' query_sb_datatype('Static Map Image')
-#' 
-#' #query for US Topo maps
-#' query_sb_datatype('Map Service')
-#' }
 #' 
 #' @export
 query_sb_datatype = function(datatype, ..., limit=20){

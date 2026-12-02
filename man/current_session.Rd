@@ -11,11 +11,3 @@ Returns the currently cached SB session token. If there
 is no authenticated session, returns NULL. Emits a
 warning if the session has expired.
 }
-\examples{
-\donttest{
-
-session = current_session()
-#null unless currently authenticated
-session
-}
-}
