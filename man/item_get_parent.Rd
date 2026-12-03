@@ -19,10 +19,3 @@ An item object representing the parent of the supplied item.
 Retrieves the parent of a supplied item based on the ScienceBase
 item tree hierarchy.
 }
-\examples{
-\donttest{
-item_get_parent("57976a0ce4b021cadec97890")
-
-item_get_parent(item_get("57976a0ce4b021cadec97890"))
-}
-}

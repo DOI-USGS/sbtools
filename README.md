@@ -11,7 +11,7 @@ This package provides a rich interface to USGS’s
 [ScienceBase](https://www.sciencebase.gov/), a data cataloging and
 collaborative data management platform. For further information, see the
 [sbtools manuscript in The R
-Journal](https://journal.r-project.org/archive/2016-1/winslow-chamberlain-appling-etal.pdf)
+Journal](https://doi.org/10.32614/RJ-2016-029)
 (USGS IP-075498). See `citation('sbtools')` for how to cite the package.
 
 ### Recommended Citation:

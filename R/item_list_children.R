@@ -15,10 +15,6 @@
 #' item_list_children(user_id())
 #' }
 #' 
-#' \donttest{
-#' item_list_children(as.sbitem('5060b03ae4b00fc20c4f3c8b'))
-#' item_list_children(item_get('5060b03ae4b00fc20c4f3c8b'))
-#' }
 #' @export
 item_list_children = function(sb_id, fields=c('id', 'title'), ..., limit=20){
 

@@ -1,3 +1,8 @@
+# version 1.4.2
+
+- sbtools will be retired when the current ScienceBase API is. A startup message says so and links to the [ScienceBase modernization FAQs](https://www.usgs.gov/sciencebase-instructions-and-documentation/sciencebase-modernization-faqs).
+- removed all examples that were wrapped in `\donttest`. They call ScienceBase and fail when it refuses the request.
+
 # version 1.4.1
 
 - improved `item_rm_files()` to use the cloud file removal utility.  #334 and #336

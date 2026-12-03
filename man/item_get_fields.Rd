@@ -23,13 +23,3 @@ List serialization of chosen metadata for an SB item
 \description{
 Retrieve specific fields from an SB item
 }
-\examples{
-\donttest{
-# Get certain fields from an item
-item_get_fields("63cb38b2d34e06fef14f40ad", c('title', 'citation', 'contacts'))
-
-#' # If only 1 field selection, do or don't drop list format
-item_get_fields("63cb38b2d34e06fef14f40ad", 'title')
-item_get_fields("63cb38b2d34e06fef14f40ad", 'title', drop = FALSE)
-}
-}

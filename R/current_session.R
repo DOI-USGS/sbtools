@@ -5,12 +5,6 @@
 #' is no authenticated session, returns NULL. Emits a
 #' warning if the session has expired. 
 #' 
-#' @examples \donttest{
-#' 
-#' session = current_session()
-#' #null unless currently authenticated
-#' session
-#' }
 #'@export
 current_session = function(){
 	if(session_expired()){
