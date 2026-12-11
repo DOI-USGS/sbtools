@@ -56,6 +56,13 @@ item_file_download = function(sb_id, ..., names, destinations,
 	if(!all(names %in% flist$fname)) stop(sb_id$id, 'Item does not contain all requested files')
 	
 	if(!exists("destinations") | missing(destinations)) {
+		# names come from item metadata; one with a ".." component would be
+		# written outside dest_dir
+		escapes <- vapply(strsplit(names, "[/\\\\]"), function(p) ".." %in% p, logical(1))
+		if(any(escapes))
+			stop(sb_id$id, ": file name would be written outside dest_dir: ",
+					 paste(names[escapes], collapse = ", "))
+		
 		destinations <- file.path(dest_dir, names)
 	}
 	
@@ -83,6 +90,10 @@ item_file_download = function(sb_id, ..., names, destinations,
 				
 			} else {
 				
+				if(!is_token_host(flist[i,]$url))
+					stop("file url is not on a ScienceBase host, not requesting it: ",
+							 flist[i,]$url)
+				
 				RETRY("GET", url=flist[i,]$url, ..., 
 							write_disk(flist[i,]$dest, overwrite = overwrite_file),
 							timeout = httr::timeout(default_timeout()),
@@ -99,4 +110,16 @@ item_file_download = function(sb_id, ..., names, destinations,
 	}
 
 	return(path.expand(flist$dest))
+}
+
+# TRUE if url is https on a host that may receive the session's bearer token.
+# A file url comes from item metadata, which any ScienceBase user can write.
+is_token_host <- function(url) {
+	u <- httr::parse_url(url)
+	
+	if(is.null(u$scheme) || is.null(u$hostname)) return(FALSE)
+	
+	tolower(u$scheme) == "https" &&
+		grepl("^(([a-z0-9-]+\\.)*sciencebase\\.gov|sciencebase\\.usgs\\.gov|my\\.usgs\\.gov)$",
+					tolower(u$hostname))
 }

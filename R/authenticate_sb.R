@@ -278,10 +278,19 @@ token_stache_path <- function(dir = NULL) {
 }
 
 stache_token <- function(username, token_text) {
-	dir.create(dirname(token_stache_path()), recursive = TRUE, showWarnings = FALSE)
+	# The token file holds a refresh token, so new directories and both files
+	# are for their owner only. An existing directory keeps its mode. Modes have
+	# no effect on Windows, where the default location is already per-user.
+	dir.create(dirname(token_stache_path()), recursive = TRUE, showWarnings = FALSE,
+						 mode = "0700")
 	
-	write(username, file = file.path(dirname(token_stache_path()), "username"))
-	write(token_text, file = token_stache_path())
+	files <- c(file.path(dirname(token_stache_path()), "username"), token_stache_path())
+	
+	file.create(files[!file.exists(files)])
+	Sys.chmod(files, mode = "0600", use_umask = FALSE)
+	
+	write(username, file = files[1])
+	write(token_text, file = files[2])
 }
 
 
