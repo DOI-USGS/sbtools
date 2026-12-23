@@ -26,7 +26,7 @@ in the \code{query_list} parameter.
 
 \itemize{
  \item q (character): Query string
- \item q (character): Lucene query string
+ \item lq (character): Lucene query string
  \item fields (character): Character vector of fields to return
  \item folderId (character): Alphanumeric string representing folder ID
  \item parentId (character): Alphanumeric string representing folder ID. This
@@ -56,6 +56,9 @@ in the \code{query_list} parameter.
 \examples{
 \dontrun{
 query_sb(list(q = "water"))
+
+# Lucene query
+query_sb(list(lq = "flood AND earthquake"))
 
 # Search by project status
 query_sb(list(projectStatus = "Active"))

@@ -25,7 +25,7 @@ in the \code{query_list} parameter.
  \item s (character): Only option: "Search"
  \item format (character): One of "json", "xml", "csv", or "atom"
  \item q (character): Query string
- \item q (character): Lucene query string
+ \item lq (character): Lucene query string
  \item max (integer): Number of records to return. Default: 20
  \item offset (integer): Record to start at. Default: 1
  \item fields (character): Character vector of fields to return
@@ -131,8 +131,7 @@ content(query_items(list(s = "Search", extentQuery = '{"extent":2873462,
 		"relation":"disjoint","buffer":"5"}', format = "json")))
 		
 # Lucene query
-## note, you have to pass the q parameter if you pass the lq parameter
-content(query_items(list(s = "Search", q = "", lq = '"sage OR grouse"')))
+content(query_items(list(s = "Search", lq = "flood AND earthquake")))
 }
 }
 \seealso{
