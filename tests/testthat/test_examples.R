@@ -129,6 +129,10 @@ test_that("basic examples work", {
 	
 	expect_equal(length(res), 1010)
 	
+	lq_res <- query_sb(list(lq = "flood AND earthquake"), limit = 100)
+	expect_true(length(lq_res) > 0)
+	expect_equal(lq_res, query_sb(list(q = "", lq = "flood AND earthquake"), limit = 100))
+	
 	expect_error(user_id())
 	
 	expect_error(as.sbitem(matrix(1,2,3)), "No 'as.sbitem' method for class  matrix, array")
