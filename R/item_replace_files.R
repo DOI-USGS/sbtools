@@ -28,5 +28,5 @@ item_replace_files <- function(sb_id, files, ..., all=FALSE,
 	}
 	
 	if(!is.null(item))
-		item_append_files(sb_id, files = files, ..., scrape = scrape_files)
+		item_append_files(sb_id, files = files, ..., scrape_files = scrape_files)
 }

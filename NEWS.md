@@ -1,6 +1,7 @@
 # version 1.4.2
 
 - sbtools will be retired when the current ScienceBase API is. A startup message says so and links to the [ScienceBase modernization FAQs](https://www.usgs.gov/sciencebase-instructions-and-documentation/sciencebase-modernization-faqs).
+- `item_replace_files()` passes `scrape_files` on to `item_append_files()`. Before, the files were always scraped.
 - removed all examples that were wrapped in `\donttest`. They call ScienceBase and fail when it refuses the request.
 
 # version 1.4.1
