@@ -35,6 +35,7 @@ reference:
     - '`item_rm`'
   - title: File Operations
   - contents:  
+    - '`item_facet_download`'
     - '`item_file_download`'
     - '`item_list_files`'
     - '`item_publish_cloud`'
