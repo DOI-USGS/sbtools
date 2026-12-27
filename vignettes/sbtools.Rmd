@@ -57,6 +57,8 @@ class(item)
 class(unclass(item))
 
 ```
+To edit any field in an item's `sbjson`, modify the elements of the returned `sbitem` list and pass `unclass(item)` (or the modified `sbitem`) to `item_update()`. See `?item_update` for details on partial updates and JSON serialization.
+
 Much of `sbtools` is intended to be used after authentication. This part of `sbtools` is changing in Winter, 2023-2024 as ScienceBase transitions for password-based authentication to two factor and token based authentication. This next section was rendered with the author's (dblodgett@usgs.gov) private credentials.
 
 The old way used `authenticate_sb()` with a username and password. The password could be cached using the `keyring` package.
@@ -98,6 +100,13 @@ initialize_sciencebase_session(user)
 my_home_item <- user_id()
 
 new_item <- item_create(title = 'new test item', parent_id = my_home_item)
+
+# Retrieve the item's sbjson, edit any field, and update it on ScienceBase
+new_item <- item_get(new_item)
+
+new_item$citation <- 'this is a test'
+
+new_item <- item_update(new_item, unclass(new_item))
 
 test.txt <- file.path(tempdir(), 'test.txt')
 
